@@ -128,7 +128,7 @@ Without a Google calendar address the app shows "no appointments" but still work
 - Events that started yesterday (e.g. a night shift) are not found by "Start Date is today".
 - Not at home: the automation stops quietly. TV already on: the app opens over it and the TV stays on (`keepOn`).
 - If the appointments are missing but the app opens, check the JSON that "MTV Events" outputs: it must be valid and list your events under `events`. Run "MTV Events" by hand to see it. The app also accepts `events` as a text that holds the JSON (this is how the Shortcuts app serialises a list), and `Ja`/`Yes`/`true`/`1` as true.
-- Running "Morning TV" a second time while the TV is on tells the app the TV was already on (`keepOn`), which cancels the standby timer from the first run. The TV then stays on until you switch it off.
+- Running "Morning TV" a second time while the TV is on (e.g. alarm snooze) tells the app the TV was already on (`keepOn`). The standby timer from the first run keeps running. Only if no timer is running, the TV stays on until you switch it off.
 - The TV goes back to standby after `standby_minutes`. Pressing Home on the remote cancels that. Opening the app by hand never starts the timer.
 
 ## Troubleshooting

@@ -196,7 +196,7 @@ class MainActivity : Activity() {
         standbyRequested = false
         if (keepsTvOn(payload)) {
             // The TV was already on (someone may be watching): show the screen, but never switch the TV off.
-            timer.cancel()
+            // A timer armed by an earlier run keeps running: a repeat run (alarm snooze) sees the TV on only because the first run woke it.
         } else {
             timer.arm(config.standbyMinutes)
             window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
